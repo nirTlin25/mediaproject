@@ -1,0 +1,126 @@
+{
+ "site:https://www.karavaevi.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://guria.rest/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://drugaja-kofejnja.clients.site/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://bar-bufet.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://www.cafemumu.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://reinabistro.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://sapiens.moscow/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://onepluscoffee.com/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://tort1.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://11.lambic.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://www.vremena-goda.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://dymzavod.ru/khamovniki": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://yourtimecafe.com/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://surfcoffee.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://buhanka.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://meraki.rest/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://mcdaniel.ru/pokrovka/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://shvilibistro.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://kasha.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://edakakdoma.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://plov-tsentr-novaja-basmannaja-ulitsa.clients.site/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:http://monastery.ru/": {
+  "result": "silent",
+  "note": "главная страница (первые 100 тыс. знаков из ~304 тыс.): правила про собак нет; остальное не просмотрено"
+ },
+ "site:https://burgerkingrus.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:http://gourmetlunch.ru/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://хинкалыч.рф/": {
+  "result": "silent",
+  "note": "главная страница: правила про собак нет"
+ },
+ "site:https://39trattoriapizzeria.ru/": {
+  "result": "unreachable",
+  "note": "автоматическая проверка недоступна (robots.txt не прочитан)"
+ },
+ "site:http://gambrinus.ru/": {
+  "result": "unreachable",
+  "note": "автоматическая проверка недоступна (robots.txt не прочитан)"
+ },
+ "site:http://www.lascarpetta.ru/": {
+  "result": "unreachable",
+  "note": "автоматическая проверка недоступна (robots.txt не прочитан)"
+ },
+ "site:https://phobo.cafe/": {
+  "result": "unreachable",
+  "note": "автоматическая проверка недоступна (robots.txt не прочитан)"
+ },
+ "site:https://finch.moscow/": {
+  "result": "explicit_allowed",
+  "note": "в ответе на вопрос про животных: «Абсолютно точно да, но только с домашними». Ответ про домашних животных вообще, не только про собак"
+ },
+ "site:https://chaihona.ru/": {
+  "result": "silent",
+  "note": "проверена страница филиала Флотская, 3: про животных ничего; другие филиалы отдельно не открывались"
+ }
+}

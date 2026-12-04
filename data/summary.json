@@ -1,0 +1,113 @@
+{
+ "check_date": "2026-12-04",
+ "zones": {
+  "B": {
+   "n": 20,
+   "status": {
+    "можно (по флагу карты, без условий)": 9,
+    "можно (по метке карты, на сайте не подтверждено)": 3,
+    "неясно (метки карты противоречат друг другу)": 2,
+    "неясно (нет данных)": 3,
+    "нет (по метке карты)": 3
+   },
+   "with_map_signal": 17,
+   "map_positive": 12,
+   "label_prohibited": 5,
+   "no_signal": 3,
+   "conflicting_flags": 2,
+   "site_checked": 15,
+   "site_unreachable": 1,
+   "site_explicit_allowed": 0,
+   "positive_confirmed_on_site": 0,
+   "median_dist_anchor_m": 669,
+   "median_dist_dog_area_m": 662,
+   "within_400m_anchor": 5,
+   "within_400m_dog_area": 6,
+   "chains": 5
+  },
+  "H": {
+   "n": 18,
+   "status": {
+    "нет (по метке карты)": 1,
+    "можно (по метке карты, на сайте не подтверждено)": 4,
+    "неясно (нет данных)": 6,
+    "можно (по флагу карты, без условий)": 6,
+    "разрешено (подтверждено на сайте заведения)": 1
+   },
+   "with_map_signal": 12,
+   "map_positive": 11,
+   "label_prohibited": 1,
+   "no_signal": 6,
+   "conflicting_flags": 0,
+   "site_checked": 10,
+   "site_unreachable": 3,
+   "site_explicit_allowed": 1,
+   "positive_confirmed_on_site": 1,
+   "median_dist_anchor_m": 654,
+   "median_dist_dog_area_m": 478,
+   "within_400m_anchor": 3,
+   "within_400m_dog_area": 7,
+   "chains": 4
+  },
+  "L": {
+   "n": 14,
+   "status": {
+    "можно (по метке карты, на сайте не подтверждено)": 5,
+    "можно (по флагу карты, без условий)": 2,
+    "неясно (нет данных)": 6,
+    "нет (по метке карты)": 1
+   },
+   "with_map_signal": 8,
+   "map_positive": 7,
+   "label_prohibited": 1,
+   "no_signal": 6,
+   "conflicting_flags": 0,
+   "site_checked": 7,
+   "site_unreachable": 0,
+   "site_explicit_allowed": 0,
+   "positive_confirmed_on_site": 0,
+   "median_dist_anchor_m": 676,
+   "median_dist_dog_area_m": 506,
+   "within_400m_anchor": 1,
+   "within_400m_dog_area": 1,
+   "chains": 6
+  }
+ },
+ "total": {
+  "n": 52,
+  "status": {
+   "можно (по флагу карты, без условий)": 17,
+   "можно (по метке карты, на сайте не подтверждено)": 12,
+   "неясно (метки карты противоречат друг другу)": 2,
+   "неясно (нет данных)": 15,
+   "нет (по метке карты)": 5,
+   "разрешено (подтверждено на сайте заведения)": 1
+  },
+  "with_map_signal": 37,
+  "map_positive": 30,
+  "label_prohibited": 7,
+  "no_signal": 15,
+  "conflicting_flags": 2,
+  "site_checked": 32,
+  "site_unreachable": 4,
+  "site_explicit_allowed": 1,
+  "positive_confirmed_on_site": 1,
+  "median_dist_anchor_m": 669,
+  "median_dist_dog_area_m": 510,
+  "within_400m_anchor": 9,
+  "within_400m_dog_area": 14,
+  "chains": 15
+ },
+ "excluded": [
+  [
+   "Angels",
+   "B",
+   "стриптиз-клуб"
+  ],
+  [
+   "Burlesque",
+   "H",
+   "стриптиз-клуб"
+  ]
+ ]
+}
