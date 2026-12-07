@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Москва под другими именами</title>
+<meta name="description" content="Как назывались улицы Москвы раньше: 3413 улиц, 1735 из них меняли имя. Поиск, своя карта, игра и данные.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#find">К поиску улицы</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Город как медиа · исследование названий</p>
+    <h1>Москва под&nbsp;другими именами</h1>
+    <p class="lead">У&nbsp;3413 московских улиц есть статья в&nbsp;Википедии. <b>1735</b> из них, то есть 51%, хоть раз меняли имя. Найдите свою и&nbsp;посмотрите, кем она была.</p>
+  </div>
+</header>
+
+<main>
+<section id="find" class="finder wrap" aria-labelledby="find-h">
+  <h2 id="find-h" class="vh">Поиск улицы</h2>
+  <div class="search" role="search">
+    <label for="q">Улица сейчас или её старое название</label>
+    <div class="search-row">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Например: Тверская, улица Горького, Мясницкая"
+             role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <button id="rnd" type="button" class="btn">Случайная улица</button>
+    </div>
+    <ul id="sugg" role="listbox" hidden></ul>
+  </div>
+  <article id="card" class="card" aria-live="polite" tabindex="-1">
+    <p class="card-empty">Начните вводить название. Ищем и по нынешним, и по прежним именам: «Кирова» найдёт Мясницкую.</p>
+  </article>
+  <noscript><p class="note">Поиск работает с включённым JavaScript. Полный список улиц лежит в <a href="data/streets.csv">data/streets.csv</a>.</p></noscript>
+</section>
+
+<section id="map" class="mapsec" aria-labelledby="map-h">
+  <div class="wrap">
+    <h2 id="map-h">Город, который переписывали</h2>
+    <p class="sub">Сдвиньте год и&nbsp;увидите, какие улицы тогда назывались иначе. Наведите или нажмите на&nbsp;улицу, чтобы узнать имя того времени.</p>
+    <div class="controls">
+      <label for="yr" class="yr-label">Год <output id="yr-out" for="yr">1935</output></label>
+      <input id="yr" type="range" min="1900" max="2025" step="1" value="1935" aria-describedby="yr-help">
+      <div class="jumps" role="group" aria-label="Переход к году">
+        <button type="button" data-y="1916">1916</button><button type="button" data-y="1935">1935</button><button type="button" data-y="1959">1959</button><button type="button" data-y="1989">1989</button><button type="button" data-y="2025">сейчас</button>
+      </div>
+      <p id="yr-help" class="yr-count" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="mapbox">
+    <svg id="svg" role="img" aria-label="Схема Москвы внутри МКАД с улицами, менявшими имя"></svg>
+    <div class="zoom" role="group" aria-label="Масштаб карты">
+      <button type="button" id="zin" aria-label="Приблизить">+</button><button type="button" id="zout" aria-label="Отдалить">−</button><button type="button" id="zreset" aria-label="Вся Москва">⤢</button>
+    </div>
+    <div id="tip" class="tip" hidden></div>
+  </div>
+  <div class="wrap">
+    <ul class="legend" id="legend"></ul>
+    <p class="note" id="mapnote">Схема нарисована по линиям OpenStreetMap внутри МКАД. Улицы без линии показаны точкой по координатам статьи.</p>
+  </div>
+</section>
+
+<section id="waves" class="wrap" aria-labelledby="waves-h">
+  <h2 id="waves-h">Три волны</h2>
+  <p class="sub">Сколько переименований в год. Учтены 1064 смен имени с точной датой.</p>
+  <figure class="chart">
+    <svg id="chart" role="img" aria-label="Число переименований улиц Москвы по годам, 1900–2025"></svg>
+    <figcaption><ul class="legend" id="legend2"></ul></figcaption>
+  </figure>
+  <div class="waves3">
+    <div><p class="big">290</p><h3>1917–1930: новая власть</h3><p>Пик пришёлся на 1922 год: 125 переименований. Уходили церковные и&nbsp;царские имена, приходили революционные. С&nbsp;июня 1921 года каждое переименование проходило через особую комиссию Моссовета. Много и&nbsp;будничных смен: улицы объединяли и&nbsp;уточняли, в&nbsp;разметке они в&nbsp;группе «прочие».</p></div>
+    <div><p class="big">233</p><h3>1958–1968: большая Москва</h3><p>В 1960 году город вырос до&nbsp;МКАД и&nbsp;получил десятки сёл и&nbsp;подмосковных городов со&nbsp;своими Центральными, Садовыми и&nbsp;Школьными. Дубли переименовывали, номерные проезды получали имена.</p></div>
+    <div><p class="big">141</p><h3>1986–1994: возвращение</h3><p>Горького снова стала Тверской, Кирова Мясницкой. Но возвращали в&nbsp;основном в&nbsp;центре: 72% всех возвращений в&nbsp;нашей выборке приходятся на&nbsp;Центральный округ.</p></div>
+  </div>
+  <details class="tablebox"><summary>Те же данные таблицей по десятилетиям</summary><table><thead><tr><th>Десятилетие</th><th>советская перекройка</th><th>чистка дублей и номеров</th><th>возвращение старых имён</th><th>в честь людей</th><th>прочие</th><th>всего</th></tr></thead><tbody><tr><td>1900-е</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10</td><td><b>10</b></td></tr><tr><td>1910-е</td><td>15</td><td>5</td><td>0</td><td>4</td><td>22</td><td><b>46</b></td></tr><tr><td>1920-е</td><td>71</td><td>9</td><td>0</td><td>10</td><td>153</td><td><b>243</b></td></tr><tr><td>1930-е</td><td>14</td><td>1</td><td>0</td><td>7</td><td>28</td><td><b>50</b></td></tr><tr><td>1940-е</td><td>6</td><td>1</td><td>0</td><td>9</td><td>11</td><td><b>27</b></td></tr><tr><td>1950-е</td><td>16</td><td>13</td><td>0</td><td>8</td><td>48</td><td><b>85</b></td></tr><tr><td>1960-е</td><td>15</td><td>152</td><td>0</td><td>55</td><td>4</td><td><b>226</b></td></tr><tr><td>1970-е</td><td>1</td><td>9</td><td>0</td><td>17</td><td>9</td><td><b>36</b></td></tr><tr><td>1980-е</td><td>0</td><td>9</td><td>22</td><td>9</td><td>12</td><td><b>52</b></td></tr><tr><td>1990-е</td><td>1</td><td>2</td><td>114</td><td>3</td><td>0</td><td><b>120</b></td></tr><tr><td>2000-е</td><td>0</td><td>6</td><td>0</td><td>2</td><td>3</td><td><b>11</b></td></tr><tr><td>2010-е</td><td>0</td><td>96</td><td>0</td><td>5</td><td>5</td><td><b>106</b></td></tr><tr><td>2020-е</td><td>0</td><td>17</td><td>0</td><td>1</td><td>1</td><td><b>19</b></td></tr></tbody></table></details>
+</section>
+
+<section id="layers" class="wrap two" aria-labelledby="layers-h">
+  <h2 id="layers-h" class="span2">Что вернули, а что осталось</h2>
+  <div>
+    <h3>Вернули старое имя: 137</h3>
+    <p>Улица получила обратно название, которое носила раньше. Примеры:</p>
+    <ul class="pairs"><li><span class="y">1990</span><s>улица Горького</s> → <button type="button" class="link" data-street="2480">Тверская улица</button></li><li><span class="y">1990</span><s>улица Кирова</s> → <button type="button" class="link" data-street="1618">Мясницкая улица</button></li><li><span class="y">1990</span><s>улица Разина</s> → <button type="button" class="link" data-street="792">Улица Варварка</button></li><li><span class="y">1990</span><s>улица 25-го Октября</s> → <button type="button" class="link" data-street="1671">Никольская улица</button></li><li><span class="y">1993</span><s>улица Герцена</s> → <button type="button" class="link" data-street="697">Большая Никитская улица</button></li><li><span class="y">1990</span><s>площадь Дзержинского</s> → <button type="button" class="link" data-street="1421">Лубянская площадь</button></li><li><span class="y">1990</span><s>Кропоткинская</s> → <button type="button" class="link" data-street="2035">Пречистенка</button></li><li><span class="y">1986</span><s>Метростроевская улица</s> → <button type="button" class="link" data-street="1809">Остоженка</button></li><li><span class="y">1993</span><s>Советская площадь</s> → <button type="button" class="link" data-street="2507">Тверская площадь</button></li><li><span class="y">1986</span><s>8-я Сокольническая улица</s> → <button type="button" class="link" data-street="131">1-я Сокольническая</button></li><li><span class="y">1986</span><s>улица Островского</s> → <button type="button" class="link" data-street="296">2-я Белогорская улица</button></li><li><span class="y">1986</span><s>10-я Сокольническая улица</s> → <button type="button" class="link" data-street="432">3-я Сокольническая</button></li></ul>
+  </div>
+  <div>
+    <h3>Советские имена на карте сегодня: 101</h3>
+    <p>Улицы с идеологическими и&nbsp;партийными названиями (Ленин, Октябрь, Комсомол, Маркс и&nbsp;другие). Из 52 улиц, получивших такое имя в&nbsp;нашей выборке, его до&nbsp;сих пор носят 30.</p>
+    <ul class="tags"><li><button type="button" data-street="31">1-й Войковский проезд</button></li><li><button type="button" data-street="19">1-й Красногвардейский проезд</button></li><li><button type="button" data-street="71">1-й Рабочий переулок</button></li><li><button type="button" data-street="167">1-я Фрунзенская улица</button></li><li><button type="button" data-street="187">1-я улица Бебеля</button></li><li><button type="button" data-street="193">2-й Войковский проезд</button></li><li><button type="button" data-street="217">2-й Красногвардейский проезд</button></li><li><button type="button" data-street="298">2-й проезд Подбельского</button></li><li><button type="button" data-street="267">2-я Бауманская улица</button></li><li><button type="button" data-street="344">2-я Пугачёвская улица</button></li><li><button type="button" data-street="315">2-я Фрунзенская улица</button></li><li><button type="button" data-street="333">2-я улица Бебеля</button></li><li><button type="button" data-street="339">3-й Войковский проезд</button></li><li><button type="button" data-street="414">3-я Красногвардейская улица</button></li><li><button type="button" data-street="410">3-я Фрунзенская улица</button></li><li><button type="button" data-street="434">3-я улица Бебеля</button></li><li><button type="button" data-street="439">4-й Войковский проезд</button></li><li><button type="button" data-street="471">5-й Войковский проезд</button></li><li><button type="button" data-street="591">Аллея Пролетарского Входа</button></li><li><button type="button" data-street="621">Бакунинская улица</button></li><li><button type="button" data-street="624">Баррикадная улица</button></li><li><button type="button" data-street="598">Бауманская улица</button></li><li><button type="button" data-street="728">Большая Пионерская улица</button></li><li><button type="button" data-street="876">Верхняя Первомайская улица</button></li><li><button type="button" data-street="236">Второй Краснокурсантский проезд</button></li><li><button type="button" data-street="1170">Интернациональная улица</button></li><li><button type="button" data-street="1249">Коммунистический переулок</button></li><li><button type="button" data-street="1230">Комсомольская площадь</button></li><li><button type="button" data-street="1268">Комсомольская улица</button></li><li><button type="button" data-street="1229">Комсомольский проспект</button></li><li><button type="button" data-street="1303">Красноармейская улица</button></li><li><button type="button" data-street="1279">Красногвардейский бульвар</button></li><li><button type="button" data-street="1304">Краснокурсантская площадь</button></li><li><button type="button" data-street="1280">Краснопресненская набережная</button></li><li><button type="button" data-street="1274">Краснопресненский проспект</button></li><li><button type="button" data-street="1278">Краснопролетарская улица</button></li><li><button type="button" data-street="1337">Кропоткинский переулок</button></li><li><button type="button" data-street="1374">Ленинский проспект</button></li><li><button type="button" data-street="1501">Малая Пионерская улица</button></li><li><button type="button" data-street="1522">Марксистская улица</button></li><li><button type="button" data-street="1547">Марксистский переулок</button></li><li><button type="button" data-street="1706">Нижняя Первомайская улица</button></li><li><button type="button" data-street="1764">Октябрьская улица</button></li><li><button type="button" data-street="1772">Октябрьский переулок</button></li><li><button type="button" data-street="1775">Октябрьский проезд</button></li><li><button type="button" data-street="1878">Первомайская аллея</button></li><li><button type="button" data-street="1862">Первомайская улица</button></li><li><button type="button" data-street="1883">Первомайский проезд</button></li><li><button type="button" data-street="36">Первый Краснокурсантский проезд</button></li><li><button type="button" data-street="128">Первый проезд Подбельского</button></li><li><button type="button" data-street="1859">Переулок Добролюбова</button></li><li><button type="button" data-street="1864">Переулок Чернышевского</button></li><li><button type="button" data-street="1909">Площадь 60-летия СССР</button></li><li><button type="button" data-street="1948">Площадь Воровского</button></li><li><button type="button" data-street="1295">Площадь Краснопресненская Застава</button></li><li><button type="button" data-street="1966">Площадь Революции</button></li><li><button type="button" data-street="1998">Площадь Эрнста Тельмана</button></li><li><button type="button" data-street="2051">Проезд Добролюбова</button></li><li><button type="button" data-street="2076">Проезд Кирова</button></li><li><button type="button" data-street="2055">Проезд Комсомольской площади</button></li><li><button type="button" data-street="2085">Пролетарский проспект</button></li><li><button type="button" data-street="2088">Проспект 40 лет Октября</button></li><li><button type="button" data-street="2095">Проспект 60-летия Октября</button></li><li><button type="button" data-street="2106">Проспект Будённого</button></li><li><button type="button" data-street="2121">Проспект Калинина</button></li><li><button type="button" data-street="2086">Проспект Маркса</button></li><li><button type="button" data-street="2096">Профсоюзная улица</button></li><li><button type="button" data-street="482">Пятый проезд Подбельского</button></li><li><button type="button" data-street="2163">Рабочая улица</button></li><li><button type="button" data-street="533">Седьмой проезд Подбельского</button></li><li><button type="button" data-street="2322">Советская улица</button></li><li><button type="button" data-street="2373">Средняя Первомайская улица</button></li><li><button type="button" data-street="2419">Стахановская улица</button></li><li><button type="button" data-street="384">Третий проезд Подбельского</button></li><li><button type="button" data-street="2552">Улица 10-летия Октября</button></li><li><button type="button" data-street="2560">Улица 50 лет Октября</button></li><li><button type="button" data-street="2714">Улица Войкова</button></li><li><button type="button" data-street="2739">Улица Дмитрия Ульянова</button></li><li><button type="button" data-street="2733">Улица Добролюбова</button></li><li><button type="button" data-street="2842">Улица Кибальчича</button></li><li><button type="button" data-street="2858">Улица Клары Цеткин</button></li><li><button type="button" data-street="2827">Улица Коминтерна</button></li><li><button type="button" data-street="2884">Улица Крупской</button></li><li><button type="button" data-street="2880">Улица Ленинская Слобода</button></li><li><button type="button" data-street="2903">Улица Линии Октябрьской Железной Дороги</button></li><li><button type="button" data-street="2934">Улица Марии Ульяновой</button></li><li><button type="button" data-street="2931">Улица Менжинского</button></li><li><button type="button" data-street="2997">Улица Орджоникидзе</button></li><li><button type="button" data-street="3067">Улица Плеханова</button></li><li><button type="button" data-street="3079">Улица Советской Армии</button></li><li><button type="button" data-street="3130">Улица Тимура Фрунзе</button></li><li><button type="button" data-street="3145">Улица Фридриха Энгельса</button></li><li><button type="button" data-street="3191">Улица Цюрупы</button></li><li><button type="button" data-street="3213">Улица Щорса</button></li><li><button type="button" data-street="3199">Улица Юных Ленинцев</button></li><li><button type="button" data-street="3240">Фрунзенская набережная</button></li><li><button type="button" data-street="3237">Халтуринская улица</button></li><li><button type="button" data-street="3268">Халтуринский проезд</button></li><li><button type="button" data-street="3299">Чапаевский переулок</button></li><li><button type="button" data-street="481">Четвёртый проезд Подбельского</button></li><li><button type="button" data-street="532">Шестой проезд Подбельского</button></li></ul>
+  </div>
+</section>
+
+<section id="people" class="wrap" aria-labelledby="people-h">
+  <h2 id="people-h">Чьи имена носят улицы</h2>
+  <p class="sub">Среди 330 улиц, у которых Викиданные называют конкретного человека, в&nbsp;честь женщин названы 25. Это 7,6%.</p>
+  <div class="bar" role="img" aria-label="Мужчины 305, женщины 25">
+    <span class="bar-m" style="width:92.4%">мужчины · 305</span><span class="bar-w" style="width:7.6%"></span>
+  </div>
+  <p class="bar-wl">женщины · 25</p>
+  <ul class="tags"><li><button type="button" data-street="1332">Ксеньинский переулок</button></li><li><button type="button" data-street="1875">Переулок Расковой</button></li><li><button type="button" data-street="1980">Площадь Галины Улановой</button></li><li><button type="button" data-street="1954">Площадь Расковой</button></li><li><button type="button" data-street="2188">Садовническая улица</button></li><li><button type="button" data-street="2614">Улица Александры Монаховой</button></li><li><button type="button" data-street="2612">Улица Анны Ахматовой</button></li><li><button type="button" data-street="2635">Улица Артюхиной</button></li><li><button type="button" data-street="2717">Улица Варвары Степановой</button></li><li><button type="button" data-street="2753">Улица Гризодубовой</button></li><li><button type="button" data-street="2803">Улица Екатерины Будановой</button></li><li><button type="button" data-street="2821">Улица Зои Воскресенской</button></li><li><button type="button" data-street="2796">Улица Зои и Александра Космодемьянских</button></li><li><button type="button" data-street="2798">Улица Ирины Левченко</button></li><li><button type="button" data-street="2858">Улица Клары Цеткин</button></li><li><button type="button" data-street="2884">Улица Крупской</button></li><li><button type="button" data-street="2893">Улица Леси Украинки</button></li><li><button type="button" data-street="2907">Улица Лизы Чайкиной</button></li><li><button type="button" data-street="2934">Улица Марии Ульяновой</button></li><li><button type="button" data-street="2937">Улица Маши Порываевой</button></li><li><button type="button" data-street="3013">Улица Молдагуловой</button></li><li><button type="button" data-street="3065">Улица Полины Осипенко</button></li><li><button type="button" data-street="3049">Улица Расковой</button></li><li><button type="button" data-street="3171">Улица Татьяны Макаровой</button></li><li><button type="button" data-street="3142">Улица Фотиевой</button></li></ul>
+</section>
+
+<section id="game" class="wrap" aria-labelledby="game-h">
+  <h2 id="game-h">Угадайте, как она называлась</h2>
+  <p class="sub">Восемь вопросов из настоящих переименований. Ответ сразу со&nbsp;ссылкой на&nbsp;источник.</p>
+  <div id="quiz" class="quiz" aria-live="polite"><button type="button" class="btn" id="qstart">Начать</button></div>
+</section>
+
+<section id="method" class="wrap method" aria-labelledby="method-h">
+  <h2 id="method-h">Как мы это собрали</h2>
+  <div class="two">
+    <div>
+      <h3>Вопрос</h3>
+      <p>Как менялись названия московских улиц, какие слои памяти город стирал и&nbsp;что вернул после 1990 года? Для кого: москвичи, которым интересно, что стоит за&nbsp;их адресом, и&nbsp;все, кто читает город как текст.</p>
+      <h3>Данные</h3>
+      <ul>
+        <li>Википедия: все статьи из&nbsp;категорий улиц, переулков, площадей и&nbsp;других объектов Москвы, всего 3413 после очистки. Из&nbsp;первого абзаца и&nbsp;карточки взяты прежние названия и&nbsp;годы.</li>
+        <li>Викиданные: в&nbsp;честь кого названа улица, пол и&nbsp;род занятий этого человека, координаты.</li>
+        <li>OpenStreetMap: линии улиц, рек и&nbsp;железных дорог для собственной карты.</li>
+      </ul>
+      <h3>Разметка</h3>
+      <p>Тип каждого переименования определён правилами, их можно проверить в&nbsp;скрипте: словарь советских и&nbsp;церковных корней, номера проездов, годы волн, совпадение с&nbsp;прежним именем. Правила грубее ручного разбора, поэтому в&nbsp;данных у&nbsp;каждой смены имени лежит фраза-основание и&nbsp;ссылка на&nbsp;статью.</p>
+    </div>
+    <div>
+      <h3>Ограничения</h3>
+      <ul>
+        <li>Это не&nbsp;все улицы Москвы, а&nbsp;только те, о&nbsp;которых есть статья. В&nbsp;центре статьи подробнее, на&nbsp;окраинах их меньше.</li>
+        <li>Дата смены имени найдена для 878 улиц из&nbsp;1735. Остальные прежние названия показаны без даты и&nbsp;не&nbsp;входят в&nbsp;график.</li>
+        <li>Википедию пишут волонтёры. Мы проверили выборочные записи по&nbsp;тексту статей, но&nbsp;не&nbsp;по&nbsp;архивным постановлениям.</li>
+        <li>Тип переименования размечен автоматически. Мы сверили 30 случайных датированных записей с&nbsp;текстом статей: год и&nbsp;пара названий совпали в&nbsp;26, тип размечен верно в&nbsp;24. Чаще всего ошибка там, где у&nbsp;улицы было три имени и&nbsp;у&nbsp;среднего нет даты.</li>
+        <li>Связь с&nbsp;эпохой показана как совпадение по&nbsp;времени, а&nbsp;не&nbsp;как доказанная причина каждого решения.</li>
+      </ul>
+      <h3>Данные и&nbsp;код</h3>
+      <p><a href="data/streets.csv">streets.csv</a> · <a href="data/events.csv">events.csv</a> · <a href="data/streets.geojson">streets.geojson</a> · <a href="data/README.md">словарь полей</a></p>
+      <p class="note">Данные на 05.12.2026. Тексты и&nbsp;факты Википедии: CC BY-SA 4.0. Викиданные: CC0. Карта нарисована по&nbsp;данным © участники OpenStreetMap, ODbL.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Учебный медиапроект курса «Город как медиа», НИУ ВШЭ. Названия меняются и&nbsp;сейчас: если нашли ошибку, сверьтесь со&nbsp;статьёй по&nbsp;ссылке в&nbsp;карточке.</p>
+</footer>
+
+<script src="data/data.js"></script>
+<script src="data/map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
